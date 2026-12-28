@@ -50,6 +50,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ matrix.php }}
             SWOOLE_VERSION=${{ matrix.swoole }}
+            APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha,scope=${{ steps.tags.outputs.local }}
@@ -84,6 +85,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ matrix.php }}
             SWOOLE_VERSION=${{ matrix.swoole }}
+            APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha,scope=${{ steps.tags.outputs.local }}
