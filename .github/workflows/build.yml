@@ -57,7 +57,14 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ steps.tags.outputs.local }}
 
       - name: Smoke test
-        run: docker run --rm "${{ steps.tags.outputs.local }}" sh -c 'php -v && php -m | grep -E "^(swoole|redis|pdo_mysql|pcntl|sockets|openssl)$" && composer --version'
+        run: |
+          docker run --rm "${{ steps.tags.outputs.local }}" sh -ec '
+            php -v
+            for ext in swoole redis pdo_mysql pcntl sockets openssl; do
+              php -m | grep -qx "$ext" || { echo "missing extension: $ext"; exit 1; }
+            done
+            composer --version
+          '
 
       - name: Scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
