@@ -23,4 +23,9 @@ RUN apk add --no-cache libstdc++ libcurl openssl libpq sqlite-libs zstd-libs \
     && apk del .build-deps \
     && php --ri swoole > /dev/null
 
+# The php base image lags behind Alpine's security fixes. CI passes a new value on every
+# run so this layer is never served from cache; the compile layer above still is.
+ARG APK_REFRESH
+RUN apk upgrade --no-cache
+
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
