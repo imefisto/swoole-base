@@ -17,6 +17,8 @@ PRs stop before the push. A failed scan blocks publishing, so the old image stay
 - Libraries needed at runtime go in the first `apk add`; `-dev` packages go in `.build-deps`,
   which is removed.
 - Actions are pinned by commit SHA with the version in a comment.
+- GitHub disables the scheduled workflow after 60 days without repo activity. Merging the
+  monthly Dependabot PR helps prevent that. If it happens, re-enable it in the Actions tab.
 - When changing versions, update the workflow matrix and the README table together.
 
 ## When the scan fails
